@@ -40,7 +40,7 @@ const TEST: &str = "\
 
 ";
 
-#[derive(Clone, Eq, PartialEq)]
+#[derive(Clone, Copy, Eq, PartialEq)]
 enum GraphNodeKind {
     Robot,
     Path,
@@ -63,8 +63,8 @@ where
         }
     }
 
-    pub fn get_vertex(&self, name: String) -> T {
-        return self.vertices[&name].clone();
+    pub fn get_vertex(&self, name: String) -> &T {
+        return &self.vertices[&name];
     }
 
     pub fn add_vertex(&mut self, name: String, vertex: T) {
@@ -201,7 +201,7 @@ fn bfs_to_shelter(start: String, graph: &UndirectedGraph<GraphNodeKind>, occupie
                 queue.push_back(neighbor.to_string());
             }
         }
-        if graph.get_vertex(cur_node.clone()) == GraphNodeKind::Shelter && !occupied.contains(&cur_node) {
+        if *graph.get_vertex(cur_node.clone()) == GraphNodeKind::Shelter && !occupied.contains(&cur_node) {
             occupied.insert(cur_node.clone());
             return distance[&cur_node];
         }

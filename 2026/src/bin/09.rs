@@ -51,7 +51,7 @@ F.....
 L-J#LJ
 ";
 
-#[derive(Clone, Hash, Eq, PartialEq)]
+#[derive(Clone, Copy, Hash, Eq, PartialEq)]
 enum ConnectionStatus {
     UNKNOWN,
     CONNECTED,
