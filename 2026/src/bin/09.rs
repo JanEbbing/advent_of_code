@@ -86,24 +86,24 @@ fn main() -> Result<()> {
         let mut down: ConnectionStatus = ConnectionStatus::UNKNOWN;
         let mut left: ConnectionStatus = ConnectionStatus::UNKNOWN;
         let mut right: ConnectionStatus = ConnectionStatus::UNKNOWN;
-        if x == 0 || vec!['#', 'L', 'J', '-'].contains(&board[x-1][y]) {
+        if x == 0 || ['#', 'L', 'J', '-'].contains(&board[x-1][y]) {
             up = ConnectionStatus::UNCONNECTED;
-        } else if x > 0 && vec!['F', '7', '|'].contains(&board[x-1][y]) {
+        } else if x > 0 && ['F', '7', '|'].contains(&board[x-1][y]) {
             up = ConnectionStatus::CONNECTED;
         }
-        if x == n-1 || vec!['#', 'F', '7', '-'].contains(&board[x+1][y]) {
+        if x == n-1 || ['#', 'F', '7', '-'].contains(&board[x+1][y]) {
             down = ConnectionStatus::UNCONNECTED;
-        } else if x < n-1 && vec!['|', 'L', 'J'].contains(&board[x+1][y]) {
+        } else if x < n-1 && ['|', 'L', 'J'].contains(&board[x+1][y]) {
             down = ConnectionStatus::CONNECTED;
         }
-        if y == 0 || vec!['#', '|', 'J', '7'].contains(&board[x][y-1]) {
+        if y == 0 || ['#', '|', 'J', '7'].contains(&board[x][y-1]) {
             left = ConnectionStatus::UNCONNECTED;
-        } else if y > 0 && vec!['-', 'L', 'F'].contains(&board[x][y-1]) {
+        } else if y > 0 && ['-', 'L', 'F'].contains(&board[x][y-1]) {
             left = ConnectionStatus::CONNECTED;
         }
-        if y == m-1 || vec!['#', '|', 'F', 'L'].contains(&board[x][y+1]) {
+        if y == m-1 || ['#', '|', 'F', 'L'].contains(&board[x][y+1]) {
             right = ConnectionStatus::UNCONNECTED;
-        } else if y < m-1 && vec!['-', '7', 'J'].contains(&board[x][y+1]) {
+        } else if y < m-1 && ['-', '7', 'J'].contains(&board[x][y+1]) {
             right = ConnectionStatus::CONNECTED;
         }
         return (up, down, left, right);

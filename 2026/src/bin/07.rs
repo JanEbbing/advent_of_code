@@ -79,7 +79,7 @@ fn main() -> Result<()> {
         let (res_x, res_y) = calc_coords(thing, &instructions, &mut coordinates);
         println!("Solution {},{}", res_x, res_y);
 
-        Ok((res_x as usize, res_y as usize))
+        Ok((usize::try_from(res_x)?, usize::try_from(res_y)?))
     }
 
     assert_eq!((10185, 13797), part1(BufReader::new(TEST.as_bytes()), "SHOVEL".to_string())?);
@@ -179,8 +179,8 @@ fn main() -> Result<()> {
         }
 
         let lp_answer = solution.solve().expect("AOC should be solvable");
-        let res_x = lp_answer.value(variables_map_x["X"]);
-        let res_y = lp_answer.value(variables_map_y["X"]);
+        let res_x = lp_answer.value(variables_map_x["X"]).round();
+        let res_y = lp_answer.value(variables_map_y["X"]).round();
 
         // let mut computing: HashSet<String> = HashSet::new();
         // let Some((res_x, res_y)) = calc_coords2("X".to_string(), &instructions, &mut coordinates, &mentioned_in, &mut computing) else { println!("Error!"); panic!("Error");};

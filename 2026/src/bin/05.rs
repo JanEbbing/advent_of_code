@@ -45,7 +45,7 @@ fn parse_button(token: &str) -> ButtonKind {
     };
 }
 
-fn calc_number(current_number: &usize, pressed_button: &ButtonKind) -> usize {
+fn calc_number(current_number: usize, pressed_button: &ButtonKind) -> usize {
     return match pressed_button {
         ButtonKind::Backspace => current_number / 10,
         ButtonKind::Octal => format!("{current_number:o}").parse::<usize>().unwrap(),
@@ -79,7 +79,7 @@ fn main() -> Result<()> {
             let mut nums_with_one_more_press: HashSet<usize> = HashSet::new();
             for num in &reachable_numbers {
                 for button in &buttons {
-                    nums_with_one_more_press.insert(calc_number(num, button));
+                    nums_with_one_more_press.insert(calc_number(*num, button));
                 }
             }
             answer = answer.union(&nums_with_one_more_press).copied().collect();
@@ -122,7 +122,7 @@ fn main() -> Result<()> {
             let mut nums_with_one_more_press: HashSet<usize> = HashSet::new();
             for num in &reachable_numbers {
                 for button in &buttons {
-                    let new_num = calc_number(num, button);
+                    let new_num = calc_number(*num, button);
                     if new_num < 10000 {
                         nums_with_one_more_press.insert(new_num);
                     }
