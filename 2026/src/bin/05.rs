@@ -22,25 +22,23 @@ enum ButtonKind {
     PlainNumber(usize),
 }
 
-fn parse_number(token: String) -> usize {
+fn parse_number(token: &str) -> usize {
     return token.parse::<usize>().unwrap();
 }
 
-fn parse_number_or_replace(token: String) -> ButtonKind {
+fn parse_number_or_replace(token: &str) -> ButtonKind {
     if token.contains("->") {
         let subtokens = token.split("->").collect::<Vec<_>>();
-        return ButtonKind::Replace(parse_number(subtokens[0].to_string()), parse_number(subtokens[1].to_string()));
+        return ButtonKind::Replace(parse_number(subtokens[0]), parse_number(subtokens[1]));
     } else {
         return ButtonKind::PlainNumber(parse_number(token));
     }
 }
 
-fn parse_button(token: String) -> ButtonKind {
-    let mut token_chars = token.chars();
-    let first_char = token_chars.next();
-    return match first_char {
-        Some('*') => ButtonKind::Multiply(parse_number(token_chars.as_str().to_string())),
-        Some('/') => ButtonKind::Divide(parse_number(token_chars.as_str().to_string())),
+fn parse_button(token: &str) -> ButtonKind {
+    return match &token.chars().nth(0) {
+        Some('*') => ButtonKind::Multiply(parse_number(&token[1..])),
+        Some('/') => ButtonKind::Divide(parse_number(&token[1..])),
         Some('o') => ButtonKind::Octal,
         Some('b') => ButtonKind::Backspace,
         _ => parse_number_or_replace(token),
@@ -72,10 +70,8 @@ fn main() -> Result<()> {
         for line in reader.lines().map(|l| l.unwrap()) {
             let button_tokens = line.split(" ");
             for token in button_tokens {
-                let mut token_chars = token.chars();
-                token_chars.next();
-                token_chars.next_back();
-                buttons.push(parse_button(token_chars.as_str().to_string()))
+                let stripped_token = &token[1..token.len()-1];
+                buttons.push(parse_button(stripped_token));
             }
         }
         const NUM_BUTTON_PRESSES: usize = 3;
@@ -115,10 +111,8 @@ fn main() -> Result<()> {
         for line in reader.lines().map(|l| l.unwrap()) {
             let button_tokens = line.split(" ");
             for token in button_tokens {
-                let mut token_chars = token.chars();
-                token_chars.next();
-                token_chars.next_back();
-                buttons.push(parse_button(token_chars.as_str().to_string()))
+                let stripped_token = &token[1..token.len()-1];
+                buttons.push(parse_button(stripped_token))
             }
         }
         let mut found_all_nums = false;
